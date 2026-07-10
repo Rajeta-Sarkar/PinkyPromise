@@ -1,0 +1,73 @@
+<div class="log-period-container">
+  <h2>Log Period</h2>
+  
+  @if (submitSuccess()) {
+    <div class="alert alert-success">
+      ✅ Period logged successfully! Redirecting to dashboard...
+    </div>
+  }
+
+  @if (submitError()) {
+    <div class="alert alert-danger">
+      ❌ {{ submitError() }}
+    </div>
+  }
+
+  <form [formGroup]="periodForm" (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <label for="startDate">Start Date *</label>
+      <input type="date" id="startDate" formControlName="startDate" class="form-control">
+      @if (periodForm.get('startDate')?.invalid && periodForm.get('startDate')?.touched) {
+        <div class="error-text">
+          Start date is required
+        </div>
+      }
+    </div>
+
+    <div class="form-group">
+      <label for="endDate">End Date (Optional)</label>
+      <input type="date" id="endDate" formControlName="endDate" class="form-control">
+    </div>
+
+    <div class="form-group">
+      <label for="flowIntensity">Flow Intensity</label>
+      <select id="flowIntensity" formControlName="flowIntensity" class="form-control">
+        @for (intensity of flowIntensities; track intensity) {
+          <option [value]="intensity.toLowerCase()">
+            {{ intensity }}
+          </option>
+        }
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Symptoms</label>
+      <div class="symptoms-grid">
+        @for (symptom of symptoms; track symptom) {
+          <div class="symptom-checkbox">
+            <label>
+              <input type="checkbox" 
+                     [value]="symptom" 
+                     (change)="onSymptomsChange($event, symptom)"
+                     [checked]="isSymptomChecked(symptom)">
+              {{ symptom }}
+            </label>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="notes">Notes</label>
+      <textarea id="notes" formControlName="notes" class="form-control" rows="3"
+                placeholder="Any additional notes about your period..."></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn-primary" [disabled]="periodForm.invalid || isSubmitting()">
+        {{ isSubmitting() ? 'Logging...' : 'Log Period' }}
+      </button>
+      <button type="button" class="btn-secondary" (click)="resetForm()">Reset</button>
+    </div>
+  </form>
+</div>

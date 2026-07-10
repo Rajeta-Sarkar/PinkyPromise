@@ -1,0 +1,97 @@
+<div class="ovulation-container">
+  <h2>Ovulation Tracker</h2>
+
+  @if (loading()) {
+    <div class="loading-spinner">
+      Loading ovulation data...
+    </div>
+  }
+
+  @if (error()) {
+    <div class="alert alert-danger">
+      {{ error() }}
+    </div>
+  }
+
+  @if (!loading() && !error() && ovulationData()) {
+    <div class="ovulation-content">
+      <div class="card phase-card">
+        <h3>Current Cycle Day: {{ getCycleDay() }}</h3>
+        <div class="cycle-progress">
+          <div class="cycle-bar">
+            <div class="cycle-fill" 
+                 [style.width]="Math.min(100, (getCycleDay() / 28) * 100) + '%'">
+            </div>
+          </div>
+          <span class="cycle-label">28 Day Cycle</span>
+        </div>
+      </div>
+
+      <div class="ovulation-grid">
+        <div class="card phase-card fertile-card">
+          <div class="phase-icon">🌸</div>
+          <h4>Fertile Window</h4>
+          <div class="phase-dates">
+            {{ ovulationData()?.fertileWindowStart | date:'MMM d' }} - 
+            {{ ovulationData()?.fertileWindowEnd | date:'MMM d' }}
+          </div>
+          <span class="phase-status" [class.active]="isInFertileWindow()">
+            @if (isInFertileWindow()) {
+              🔴 You are in your fertile window!
+            } @else {
+              Not in fertile window
+            }
+          </span>
+        </div>
+
+        <div class="card phase-card ovulation-day-card">
+          <div class="phase-icon">💜</div>
+          <h4>Ovulation Day</h4>
+          <div class="phase-dates">
+            {{ ovulationData()?.ovulationDay | date:'fullDate' }}
+          </div>
+          @if (isOvulationDay()) {
+            <span class="phase-status active">
+              🔴 Today is ovulation day!
+            </span>
+          }
+        </div>
+
+        <div class="card phase-card luteal-card">
+          <div class="phase-icon">🌙</div>
+          <h4>Luteal Phase</h4>
+          <div class="phase-dates">
+            {{ ovulationData()?.lutealPhaseStart | date:'MMM d' }} - 
+            {{ ovulationData()?.lutealPhaseEnd | date:'MMM d' }}
+          </div>
+        </div>
+      </div>
+
+      <div class="card tips-card">
+        <h3>💡 Tips for Your Cycle</h3>
+        <ul class="tips-list">
+          @if (isInFertileWindow()) {
+            <li>
+              <span class="tip-icon">🔥</span>
+              You're in your fertile window! This is the best time for conception if you're trying to get pregnant.
+            </li>
+          }
+          @if (!isInFertileWindow() && !isOvulationDay()) {
+            <li>
+              <span class="tip-icon">📊</span>
+              Track your symptoms daily to better understand your cycle patterns.
+            </li>
+          }
+          <li>
+            <span class="tip-icon">💪</span>
+            Stay hydrated and maintain a healthy diet throughout your cycle.
+          </li>
+          <li>
+            <span class="tip-icon">🧘</span>
+            Regular exercise can help reduce period symptoms and regulate your cycle.
+          </li>
+        </ul>
+      </div>
+    </div>
+  }
+</div>

@@ -1,0 +1,45 @@
+<div class="stats-container">
+  <h2>Cycle Statistics</h2>
+
+  @if (loading()) {
+    <div class="loading-spinner">
+      Loading statistics...
+    </div>
+  }
+
+  @if (!loading() && stats()) {
+    <div class="stats-grid">
+      @for (stat of calculateStats(); track stat.label) {
+        <div class="stat-card card">
+          <div class="stat-value">{{ stat.value }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+          @if (stat.unit) {
+            <div class="stat-unit">{{ stat.unit }}</div>
+          }
+        </div>
+      }
+    </div>
+  }
+
+  @if (!loading() && stats()) {
+    <div class="additional-info card">
+      <h3>Additional Information</h3>
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="info-label">Last Period Start:</span>
+          <span class="info-value">{{ stats()?.lastPeriodStart | date:'fullDate' }}</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Next Period Prediction:</span>
+          <span class="info-value">{{ stats()?.nextPeriodPrediction | date:'fullDate' }}</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (!loading() && !stats()) {
+    <div class="empty-state">
+      <p>Not enough data to calculate statistics. Track more cycles!</p>
+    </div>
+  }
+</div>

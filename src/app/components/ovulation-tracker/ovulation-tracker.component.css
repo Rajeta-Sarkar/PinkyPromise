@@ -1,0 +1,154 @@
+.ovulation-container {
+  padding: 20px 0;
+}
+
+h2 {
+  color: #e91e63;
+  margin-bottom: 30px;
+}
+
+.ovulation-content {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.phase-card {
+  padding: 25px;
+}
+
+.phase-card h3 {
+  color: #e91e63;
+  margin-bottom: 15px;
+}
+
+.cycle-progress {
+  margin-top: 10px;
+}
+
+.cycle-bar {
+  width: 100%;
+  height: 10px;
+  background: #f5f5f5;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.cycle-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #e91e63, #9c27b0);
+  border-radius: 5px;
+  transition: width 0.5s ease;
+}
+
+.cycle-label {
+  display: block;
+  text-align: center;
+  font-size: 12px;
+  color: #999;
+  margin-top: 5px;
+}
+
+.ovulation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.phase-icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+.phase-card h4 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.phase-dates {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin: 10px 0;
+}
+
+.phase-status {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  background: #f5f5f5;
+  color: #666;
+}
+
+.phase-status.active {
+  background: #fce4ec;
+  color: #c2185b;
+  font-weight: 500;
+}
+
+.fertile-card {
+  border-top: 4px solid #e91e63;
+}
+
+.ovulation-day-card {
+  border-top: 4px solid #9c27b0;
+}
+
+.luteal-card {
+  border-top: 4px solid #2196f3;
+}
+
+.tips-card {
+  background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+}
+
+.tips-card h3 {
+  color: #e91e63;
+  margin-bottom: 15px;
+}
+
+.tips-list {
+  list-style: none;
+  padding: 0;
+}
+
+.tips-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(233, 30, 99, 0.1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tips-list li:last-child {
+  border-bottom: none;
+}
+
+.tip-icon {
+  font-size: 20px;
+}
+
+.loading-spinner {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+}
+
+.alert {
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+}
+
+.alert-danger {
+  background: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+@media (max-width: 768px) {
+  .ovulation-grid {
+    grid-template-columns: 1fr;
+  }
+}

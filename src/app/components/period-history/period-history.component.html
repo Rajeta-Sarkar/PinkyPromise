@@ -1,0 +1,106 @@
+<div class="history-container">
+  <h2>Period History</h2>
+
+  @if (loading()) {
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Loading history...</p>
+    </div>
+  }
+
+  @if (!loading() && periodHistory().length === 0) {
+    <div class="empty-state">
+      <div class="empty-icon">📋</div>
+      <p>No period logs found. Start tracking your period!</p>
+      <button routerLink="/log-period" class="btn-primary">Log Your First Period</button>
+    </div>
+  }
+
+  @if (!loading() && periodHistory().length > 0) {
+    <div class="history-list">
+      @for (log of periodHistory(); track log.id) {
+        <div class="history-item">
+          <div class="history-header" (click)="viewDetails(log)">
+            <div class="history-date">
+              <span class="date-label">Started:</span>
+              <span class="date-value">{{ log.startDate | date:'MMM d, y' }}</span>
+            </div>
+            <div class="history-meta">
+              <span class="intensity-badge" [class]="log.flowIntensity">
+                {{ getFlowIntensityLabel(log.flowIntensity) }}
+              </span>
+              @if (log.endDate) {
+                <span class="duration">
+                  Ended: {{ log.endDate | date:'MMM d, y' }}
+                </span>
+              }
+            </div>
+          </div>
+          <div class="history-actions">
+            <button class="btn-small" (click)="viewDetails(log)">👁️ View Details</button>
+            <button class="btn-small btn-danger" (click)="deleteLog(log.id)">🗑️ Delete</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Modal for viewing details -->
+  @if (selectedLog()) {
+    <div class="modal-overlay" (click)="closeDetails()">
+      <div class="modal-content" (click)="$event.stopPropagation()">
+        <div class="modal-header">
+          <h3>Period Details</h3>
+          <button class="modal-close" (click)="closeDetails()">✕</button>
+        </div>
+        
+        <div class="modal-body">
+          <div class="detail-row">
+            <span class="detail-label">Start Date:</span>
+            <span class="detail-value">{{ selectedLog()?.startDate | date:'fullDate' }}</span>
+          </div>
+          
+          @if (selectedLog()?.endDate) {
+            <div class="detail-row">
+              <span class="detail-label">End Date:</span>
+              <span class="detail-value">{{ selectedLog()?.endDate | date:'fullDate' }}</span>
+            </div>
+          }
+          
+          <div class="detail-row">
+            <span class="detail-label">Flow Intensity:</span>
+            <span class="detail-value">
+              <span class="intensity-badge" [class]="selectedLog()?.flowIntensity">
+                {{ getFlowIntensityLabel(selectedLog()?.flowIntensity) }}
+              </span>
+            </span>
+          </div>
+          
+          @if (selectedLog()?.symptoms && selectedLog()?.symptoms!.length > 0) {
+            <div class="detail-row">
+              <span class="detail-label">Symptoms:</span>
+              <span class="detail-value">
+                <div class="symptoms-tags">
+                  @for (symptom of selectedLog()?.symptoms; track symptom) {
+                    <span class="symptom-tag">{{ symptom }}</span>
+                  }
+                </div>
+              </span>
+            </div>
+          }
+          
+          @if (selectedLog()?.notes) {
+            <div class="detail-row notes-row">
+              <span class="detail-label">Notes:</span>
+              <span class="detail-value">{{ selectedLog()?.notes }}</span>
+            </div>
+          }
+        </div>
+        
+        <div class="modal-footer">
+          <button class="btn-primary" (click)="closeDetails()">Close</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

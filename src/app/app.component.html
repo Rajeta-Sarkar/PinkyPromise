@@ -1,0 +1,36 @@
+<div class="app-container">
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <span class="brand-icon">🌸</span>
+        <span class="brand-text">Period Tracker</span>
+      </div>
+      <button class="nav-toggle" (click)="toggleNav()">
+        <span class="hamburger">☰</span>
+      </button>
+      <ul class="nav-menu" [class.active]="navOpen()">
+        <li><a routerLink="/dashboard" routerLinkActive="active" (click)="closeNav()">Dashboard</a></li>
+        <li><a routerLink="/log-period" routerLinkActive="active" (click)="closeNav()">Log Period</a></li>
+        <li><a routerLink="/history" routerLinkActive="active" (click)="closeNav()">History</a></li>
+        <li><a routerLink="/predictions" routerLinkActive="active" (click)="closeNav()">Predictions</a></li>
+        <li><a routerLink="/stats" routerLinkActive="active" (click)="closeNav()">Statistics</a></li>
+        <li><a routerLink="/ovulation" routerLinkActive="active" (click)="closeNav()">Ovulation</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="container">
+      <router-outlet></router-outlet>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; {{ currentYear }} Period Tracker. All rights reserved.</p>
+    </div>
+  </footer>
+</div>

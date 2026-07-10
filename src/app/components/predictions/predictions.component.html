@@ -1,0 +1,74 @@
+<div class="predictions-container">
+  <h2>Predictions</h2>
+
+  @if (loading()) {
+    <div class="loading-spinner">
+      Loading predictions...
+    </div>
+  }
+
+  @if (!loading()) {
+    <div class="predictions-grid">
+      <div class="card prediction-card">
+        <div class="card-icon">📅</div>
+        <h3>Next Period Prediction</h3>
+        <div class="prediction-info">
+          <div class="prediction-date">
+            {{ nextPeriod()?.predictedNextDate | date:'fullDate' }}
+          </div>
+          <div class="prediction-days">
+            {{ getDaysUntil(nextPeriod()?.predictedNextDate) }} days from now
+          </div>
+          <div class="prediction-progress">
+            <div class="progress-bar">
+              <div class="progress-fill" 
+                   [style.width]="Math.min(100, (28 - getDaysUntil(nextPeriod()?.predictedNextDate)) / 28 * 100) + '%'">
+              </div>
+            </div>
+            <span class="progress-label">Cycle Progress</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card prediction-card ovulation-card">
+        <div class="card-icon">💜</div>
+        <h3>Next Ovulation Prediction</h3>
+        <div class="prediction-info">
+          <div class="prediction-date">
+            {{ nextOvulation()?.predictedOvulationDate | date:'fullDate' }}
+          </div>
+          <div class="prediction-days">
+            {{ getDaysUntil(nextOvulation()?.predictedOvulationDate) }} days from now
+          </div>
+        </div>
+      </div>
+
+      <div class="card ovulation-phases-card">
+        <div class="card-icon">🔄</div>
+        <h3>Ovulation Phases</h3>
+        @if (ovulationPhases()) {
+          <div class="phases-info">
+            <div class="phase-item">
+              <span class="phase-label">Fertile Window:</span>
+              <span class="phase-value">
+                {{ ovulationPhases()?.fertileWindowStart | date:'MMM d' }} - 
+                {{ ovulationPhases()?.fertileWindowEnd | date:'MMM d' }}
+              </span>
+            </div>
+            <div class="phase-item">
+              <span class="phase-label">Ovulation Day:</span>
+              <span class="phase-value">{{ ovulationPhases()?.ovulationDay | date:'MMM d, y' }}</span>
+            </div>
+            <div class="phase-item">
+              <span class="phase-label">Luteal Phase:</span>
+              <span class="phase-value">
+                {{ ovulationPhases()?.lutealPhaseStart | date:'MMM d' }} - 
+                {{ ovulationPhases()?.lutealPhaseEnd | date:'MMM d' }}
+              </span>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>
